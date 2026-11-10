@@ -4,7 +4,6 @@
 
 # Alias útiles
 alias cls='clear'
-alias ll='ls -lah'
 alias gs='git status'
 alias gp='git push'
 alias gl='git log --oneline --graph --decorate'
@@ -18,7 +17,6 @@ alias alacritty='/Applications/Alacritty.app/Contents/MacOS/alacritty'
 alias ls="eza --icons --group-directories-first --color=auto"
 alias ll="eza -lah --icons --git --group-directories-first --color=auto"
 alias tree="eza --tree --icons"
-alias grep='grep --color=auto'
 alias egrep='egrep --color=auto'
 alias fgrep='fgrep --color=auto'
 alias df='df -h'
@@ -38,7 +36,4 @@ alias code.='code .'
 
 # Alias con profile (requiere que crees un perfil "cursor" en VS Code)
 alias code-cursor='code --profile cursor'
-
-# Alias con profile (requiere perfil "windsurf")
-alias code-windsurf='code --profile windsurf'
 

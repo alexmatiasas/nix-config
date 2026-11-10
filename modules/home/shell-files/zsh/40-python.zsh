@@ -1,5 +1,5 @@
 # uv — gestor principal de Python y versiones
-export PATH="$HOME/.local/bin:$PATH"
+# (.local/bin ya lo agrega 00-env.zsh)
 
 # mamba — reemplaza conda completamente, usar siempre mamba en el día a día
 # conda() se mantiene solo por compatibilidad con scripts que lo tengan hardcodeado

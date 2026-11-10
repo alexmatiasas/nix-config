@@ -13,15 +13,8 @@ else
     source ~/.zinit/bin/zinit.zsh
 fi
 
-# Syntax highlighting — inmediato (debe ir antes de autosuggestions)
-zinit light zsh-users/zsh-syntax-highlighting
-
-# Autosuggestions — inmediato (evita conflicto con wrapper de Kiro CLI)
+# Autosuggestions — inmediato
 zinit light zsh-users/zsh-autosuggestions
-
-# Git plugin de OMZ — lazy (aliases extra de git)
-zinit ice wait lucid
-zinit snippet OMZP::git
 
 # Completions adicionales — lazy
 zinit ice wait lucid
@@ -30,3 +23,7 @@ zinit light zsh-users/zsh-completions
 # conda/mamba completions
 zinit ice wait lucid
 zinit light esc/conda-zsh-completion
+
+# NOTA: zsh-syntax-highlighting se carga al final de .zshrc —
+# debe registrar su hook de ZLE después de crear todos los widgets
+# (atuin, zoxide, fzf, autosuggestions).

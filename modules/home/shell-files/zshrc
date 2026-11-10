@@ -1,6 +1,9 @@
 # .zshrc — NixOS/Linux static render (chezmoi dot_zshrc.tmpl resolved).
 # Source: chezmoi dot_zshrc.tmpl (darwin blocks dropped). Re-render on change.
 
+# Dedupe PATH from the start — every later prepend stays unique
+typeset -U path PATH
+
 # --- Env (exports estáticos, sin evals)
 source ~/.zsh/00-env.zsh
 
@@ -13,6 +16,7 @@ _add_fpath() { [[ -d "$1" && ! " ${fpath[*]} " =~ " $1 " ]] && fpath=("$1" $fpat
 _add_fpath ~/.zsh/completions
 _add_fpath ~/.local/share/zsh/site-functions
 _add_fpath ~/.docker/completions
+_add_fpath ~/.zfunc
 unfunction _add_fpath
 
 autoload -Uz compinit
@@ -30,7 +34,6 @@ source ~/.zsh/30-functions.zsh
 # --- Toolchains
 source ~/.zsh/40-python.zsh
 source ~/.zsh/41-prek.zsh
-source ~/.zsh/42-docker.zsh
 source ~/.zsh/43-atuin.zsh
 source ~/.zsh/44-fnm.zsh
 source ~/.zsh/45-zoxide.zsh
@@ -42,7 +45,6 @@ source ~/.zsh/60-zsh-suggestions-style.zsh
 source ~/.zsh/90-prompt.zsh
 
 # --- Misc
-zstyle ':completion:*' menu select
 autoload -Uz +X bashcompinit && bashcompinit
 
 # Generated for envman. Do not edit.
@@ -51,7 +53,6 @@ autoload -Uz +X bashcompinit && bashcompinit
 # SPM wrapper
 [[ -f "${HOME}/projects/shell/spm/lib/spm.sh" ]] && source "${HOME}/projects/shell/spm/lib/spm.sh"
 
-fpath+=~/.zfunc; autoload -Uz compinit; compinit
 export EDITOR="nvim"
 export VISUAL="nvim"
 # export EDITOR="code --wait"
@@ -74,3 +75,15 @@ esac
 # pnpm end
 
 export PATH=$HOME/.rill:$PATH
+
+# fzf — keybindings (ctrl-t) y funciones shell
+[[ -s ~/.fzf.zsh ]] && source ~/.fzf.zsh
+# fzf rebindió ^R — devolver la búsqueda de historial a atuin (ctrl-t queda de fzf)
+bindkey -M emacs '^r' atuin-search
+bindkey -M viins '^r' atuin-search-viins
+bindkey -M vicmd '^r' atuin-search
+
+# --- Syntax highlighting: SIEMPRE al final del .zshrc
+# Registra su hook de ZLE después de que todos los widgets (atuin,
+# zoxide, fzf, autosuggestions) ya estén creados.
+zinit light zsh-users/zsh-syntax-highlighting
