@@ -39,19 +39,13 @@ source ~/.zsh/44-fnm.zsh
 source ~/.zsh/45-zoxide.zsh
 
 # --- Completion style
-source ~/.zsh/60-zsh-suggestions-style.zsh
+source ~/.zsh/60-completion-style.zsh
 
 # --- Prompt
 source ~/.zsh/90-prompt.zsh
 
 # --- Misc
 autoload -Uz +X bashcompinit && bashcompinit
-
-# Generated for envman. Do not edit.
-[[ -s "$HOME/.config/envman/load.sh" ]] && source "$HOME/.config/envman/load.sh"
-
-# SPM wrapper
-[[ -f "${HOME}/projects/shell/spm/lib/spm.sh" ]] && source "${HOME}/projects/shell/spm/lib/spm.sh"
 
 export EDITOR="nvim"
 export VISUAL="nvim"

@@ -1,7 +1,4 @@
 # Static exports — no subprocesses, no evals
-export LIBRARY_PATH=/usr/local/lib
-export C_INCLUDE_PATH=/usr/local/include
-export LD_LIBRARY_PATH=/usr/local/lib
 
 export MAMBA_EXE="$HOME/miniforge3/bin/mamba"
 export MAMBA_ROOT_PREFIX="$HOME/miniforge3"
