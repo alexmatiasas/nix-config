@@ -17,6 +17,7 @@ _add_fpath ~/.zsh/completions
 _add_fpath ~/.local/share/zsh/site-functions
 _add_fpath ~/.docker/completions
 _add_fpath ~/.zfunc
+_add_fpath ~/.bun
 unfunction _add_fpath
 
 autoload -Uz compinit
@@ -26,6 +27,10 @@ if [[ ! -f ~/.zcompdump ]] || [[ ~/.zsh/completions -nt ~/.zcompdump ]]; then
 else
 	compinit -uC
 fi
+
+# bun: source tras compinit — si solo está en fpath, _bun queda como stub de
+# autoload y el primer TAB ejecuta el archivo sin producir completions.
+[[ -f "$HOME/.bun/_bun" ]] && source "$HOME/.bun/_bun"
 
 # --- Aliases y funciones
 source ~/.zsh/20-aliases.zsh
@@ -52,9 +57,6 @@ export VISUAL="nvim"
 # export EDITOR="code --wait"
 
 PATH="$HOME/.gem/ruby/2.6.0/bin:$PATH"
-
-# bun completions
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
