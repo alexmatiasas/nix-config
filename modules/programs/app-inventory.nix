@@ -1,4 +1,9 @@
-{ nix-flatpak, lib, pkgs, ... }:
+{
+  nix-flatpak,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
@@ -128,7 +133,7 @@ let
       flatpak = {
         id = "us.zoom.Zoom";
         arches = [ "x86_64-linux" ];
-      }; # NOTE: com.zoom.Zoom is a wrong ID that never existed
+      };
       status = "verified";
     }
     {
@@ -169,9 +174,7 @@ let
   ];
 
   withNix = lib.filter (a: a.nix != null) apps;
-  withFlatpak = lib.filter (
-    a: a.flatpak != null && lib.elem system a.flatpak.arches
-  ) apps;
+  withFlatpak = lib.filter (a: a.flatpak != null && lib.elem system a.flatpak.arches) apps;
 in
 {
   imports = [ nix-flatpak.nixosModules.nix-flatpak ];
